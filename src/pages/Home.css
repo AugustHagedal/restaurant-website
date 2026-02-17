@@ -1,0 +1,246 @@
+/* Featured Section */
+.featured-section {
+  background-color: var(--color-white);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto var(--spacing-lg);
+}
+
+.section-description {
+  font-size: 1.125rem;
+  margin-top: 1rem;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.section-cta {
+  text-align: center;
+  margin-top: var(--spacing-lg);
+}
+
+/* About Teaser */
+.about-teaser {
+  background-color: var(--color-background);
+}
+
+.about-teaser-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-teaser-image {
+  position: relative;
+}
+
+.about-teaser-image img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.about-teaser-image::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: 20px;
+  bottom: 20px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  z-index: -1;
+}
+
+.about-teaser-content h2 {
+  margin-bottom: 1.5rem;
+}
+
+.about-teaser-content p {
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.about-teaser-content .btn {
+  margin-top: 1rem;
+}
+
+/* Testimonials */
+.testimonials-section {
+  background-color: var(--color-white);
+}
+
+.testimonials-carousel {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  min-height: 300px;
+}
+
+.testimonial-card {
+  text-align: center;
+}
+
+.testimonial-card blockquote {
+  padding: 0;
+  margin: 0;
+}
+
+.testimonial-card p {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--color-primary);
+  margin-bottom: 2rem;
+}
+
+.testimonial-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.testimonial-card footer img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-card footer div {
+  text-align: left;
+}
+
+.testimonial-card cite {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.testimonial-card footer span {
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+}
+
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 3rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-light-gray);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dot.active {
+  background-color: var(--color-accent);
+  transform: scale(1.2);
+}
+
+.dot:hover {
+  background-color: var(--color-accent);
+}
+
+/* CTA Section */
+.cta-section {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cta-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5),
+    rgba(0, 0, 0, 0.7)
+  );
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 600px;
+}
+
+.cta-content h2 {
+  color: var(--color-white);
+  margin-bottom: 1.5rem;
+}
+
+.cta-content p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .featured-grid > *:last-child {
+    grid-column: span 2;
+    max-width: 50%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-grid > *:last-child {
+    grid-column: span 1;
+    max-width: 100%;
+  }
+
+  .about-teaser-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-teaser-image::before {
+    display: none;
+  }
+
+  .testimonial-card p {
+    font-size: 1.25rem;
+  }
+
+  .cta-background {
+    background-attachment: scroll;
+  }
+}
