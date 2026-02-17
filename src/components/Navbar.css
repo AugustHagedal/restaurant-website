@@ -29,10 +29,15 @@
   font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: var(--color-primary);
+  color: #FFFFFF;
 }
 
 .navbar-logo:hover {
+  color: #FFFFFF;
+}
+
+.navbar.scrolled .navbar-logo,
+.navbar.scrolled .navbar-logo:hover {
   color: var(--color-primary);
 }
 
@@ -47,12 +52,21 @@
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-secondary);
+  color: rgba(255, 255, 255, 0.85);
   padding: 0.5rem 0;
 }
 
 .nav-link:hover,
 .nav-link.active {
+  color: #FFFFFF;
+}
+
+.navbar.scrolled .nav-link {
+  color: var(--color-secondary);
+}
+
+.navbar.scrolled .nav-link:hover,
+.navbar.scrolled .nav-link.active {
   color: var(--color-primary);
 }
 
@@ -85,8 +99,12 @@
   display: block;
   width: 24px;
   height: 2px;
-  background-color: var(--color-primary);
+  background-color: #FFFFFF;
   transition: all var(--transition-fast);
+}
+
+.navbar.scrolled .mobile-menu-btn span {
+  background-color: var(--color-primary);
 }
 
 .mobile-menu-btn.open span:first-child {
